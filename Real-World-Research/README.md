@@ -1,1 +1,8 @@
-Blog and artikel 
+# Real-World Security Research
+
+A curated list of cybersecurity articles, tutorials, PoCs, and technical resources.
+
+## 📝 Medium Articles
+
+- [How to Start Bug Bounty Hunting: A Complete Beginner's Roadmap](https://medium.com/@samadhanshimple/how-to-start-bug-bounty-hunting-a-complete-beginners-roadmap-c0d6f76fe737)
+- [Top Essential Kali Linux Tools for Pentesting and Ethical Hacking](https://medium.com/@adarshpandey180/top-essential-kali-linux-tools-for-pentesting-and-ethical-hacking-fd840a00ace3)
