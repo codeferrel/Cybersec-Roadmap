@@ -8,5 +8,5 @@ To solve this lab, perform a cross-site scripting attack that breaks out of the 
 To solve this lab Change the URL to include a suitable XSS payload inside the storeId  parameter as follows:
 product?productId=1&storeId="></select><img%20src=1%20onerror=alert(1)
 ![Proses to solve](image/xss9p.png)
-And Boom we solve the lab
+And Boom we solved the lab
 ![solved](image/xss9a.png)
