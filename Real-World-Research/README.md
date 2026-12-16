@@ -6,4 +6,7 @@ A curated collection of external technical references, including tutorials and a
 
 - [How to Start Bug Bounty Hunting: A Complete Beginner's Roadmap](https://medium.com/@samadhanshimple/how-to-start-bug-bounty-hunting-a-complete-beginners-roadmap-c0d6f76fe737)
 - [Top Essential Kali Linux Tools for Pentesting and Ethical Hacking](https://medium.com/@adarshpandey180/top-essential-kali-linux-tools-for-pentesting-and-ethical-hacking-fd840a00ace3)
+
 -[Top 10 Burp Suite Extensions for Bug Bounty](https://medium.com/@sweshinfosec/top-burp-suite-extensions-for-bug-bounty-f838b1de6f22)
+
+-[#8 Subdomain Enumeration —How to find Subdomains of any Domain](https://medium.com/@uttamgupta_/subdomain-enumeration-how-to-find-subdomains-of-any-domain-37c989e43ffa)
