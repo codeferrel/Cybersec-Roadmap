@@ -10,3 +10,4 @@ A curated collection of external technical references, including tutorials and a
 - [Top 10 Burp Suite Extensions for Bug Bounty](https://medium.com/@sweshinfosec/top-burp-suite-extensions-for-bug-bounty-f838b1de6f22)
 
 - [#8 Subdomain Enumeration —How to find Subdomains of any Domain](https://medium.com/@uttamgupta_/subdomain-enumeration-how-to-find-subdomains-of-any-domain-37c989e43ffa)
+- [A Practical Workflow for Fuzzing and Scanning in Bug Bounty](https://medium.com/bugbountywriteup/a-practical-workflow-for-fuzzing-and-scanning-in-bug-bounty-64fa00ded29b)
