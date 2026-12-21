@@ -11,3 +11,5 @@ A curated collection of external technical references, including tutorials and a
 
 - [#8 Subdomain Enumeration —How to find Subdomains of any Domain](https://medium.com/@uttamgupta_/subdomain-enumeration-how-to-find-subdomains-of-any-domain-37c989e43ffa)
 - [A Practical Workflow for Fuzzing and Scanning in Bug Bounty](https://medium.com/bugbountywriteup/a-practical-workflow-for-fuzzing-and-scanning-in-bug-bounty-64fa00ded29b)
+
+- [6 Nmap Commands That Reveal Everything a Server Is Trying to Hide](https://medium.com/meetcyber/6-nmap-commands-that-reveal-everything-a-server-is-trying-to-hide-576c726096c7)
