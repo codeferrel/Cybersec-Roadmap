@@ -19,3 +19,35 @@ Valid password for 'admin'
 In low.php, the input is taken directly from $_GET (password_new and password_conf). The code only checks if both values match, then hashes and updates the user's password in the database. There is no anti-CSRF token, no HTTP_REFERER check, and no current-password validation.
 
 Because the request is a GET and relies only on the active session cookie, an attacker can embed this URL in an external page (e.g., an <img> tag). When the authenticated victim opens it, the browser automatically sends the session cookie and the password is changed silently.
+
+## 1 Operator (medium)
+- **Protection:** `HTTP_REFERER` check (must contain the server's hostname)
+- **Method:** `GET`
+- **Payload tested:**
+  ```text
+  http://192.168.1.43/DVWA/vulnerabilities/csrf/?password_new=medium&password_conf=medium&Change=Change
+  1. Normal Browser Submission (Success)
+
+Submitting the form directly from the browser succeeds because the browser automatically sends a Referer header pointing to the DVWA CSRF page
+Result: Password Changed.
+![csrf 3](assets/csrf3.png)
+
+2. Direct / Cross-Origin Request (Blocked)
+
+When the same URL is requested directly without a valid Referer header, the server rejects it:
+text
+That request didn't look correct.
+A PHP notice also reveals the check: "HTTP_REFERER" in D:\xampp\htdocs\DVWA\vulnerabilities\csrf\source\medium.php on line 5
+![csrf 4](assets/csrf4.png)
+eason (Blocked):
+medium.php checks whether $_SERVER['HTTP_REFERER'] contains $_SERVER['SERVER_NAME']. Without a matching Referer, the request is denied.
+
+3. Bypass via Burp Suite Repeater
+
+The blocked request is intercepted in Burp Suite Repeater and the Referer header is manually added:
+
+Referer: http://192.168.1.43/DVWA/vulnerabilities/csrf/
+The server then accepts the request and responds with Password Changed.
+![csrf 5](assets/csrf5.png)
+Why the Bypass Works:
+The Referer header is client-controlled and can be freely modified using a proxy or HTTP client. Since the server trusts this header as same-origin proof, spoofing it bypasses the protection
