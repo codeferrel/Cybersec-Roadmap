@@ -1,2 +1,4 @@
 Lab:Lab: Reflected XSS in canonical link tag
-![lab 15](image/xss5p1.png)
+![lab 15](image/xss15b.png)
+In this lab we use HTML attribute injection inside a <link rel="canonical"> tag because the application reflects the URL query string directly into the href attribute without properly escaping single quotes ('). When we append ?'accesskey='x'onclick='alert(1) to the URL, the first single quote (%27) breaks out of the href='...' attribute, allowing us to inject two new HTML attributes (accesskey='x' and onclick='alert(1)') directly into the hidden <link> tag. Because <link> tags are invisible and cannot be clicked directly by a user, the accesskey='x' attribute assigns a keyboard shortcut to the element so that pressing the combination (Alt+Shift+X on Windows/Linux or Ctrl+Option+X on Mac) triggers the onclick event handler and executes alert(1)
+![lab 15](image/xss15a.png)
