@@ -20,7 +20,7 @@ In low.php, the input is taken directly from $_GET (password_new and password_co
 
 Because the request is a GET and relies only on the active session cookie, an attacker can embed this URL in an external page (e.g., an <img> tag). When the authenticated victim opens it, the browser automatically sends the session cookie and the password is changed silently.
 
-## 1 Operator (medium)
+## 2 Operator (medium)
 - **Protection:** `HTTP_REFERER` check (must contain the server's hostname)
 - **Method:** `GET`
 - **Payload tested:**
@@ -39,7 +39,7 @@ text
 That request didn't look correct.
 A PHP notice also reveals the check: "HTTP_REFERER" in D:\xampp\htdocs\DVWA\vulnerabilities\csrf\source\medium.php on line 5
 ![csrf 4](assets/csrf4.png)
-eason (Blocked):
+Reason (Blocked):
 medium.php checks whether $_SERVER['HTTP_REFERER'] contains $_SERVER['SERVER_NAME']. Without a matching Referer, the request is denied.
 
 3. Bypass via Burp Suite Repeater
@@ -51,3 +51,10 @@ The server then accepts the request and responds with Password Changed.
 ![csrf 5](assets/csrf5.png)
 Why the Bypass Works:
 The Referer header is client-controlled and can be freely modified using a proxy or HTTP client. Since the server trusts this header as same-origin proof, spoofing it bypasses the protection
+
+## 3 Operator (high)
+![IMG CSRF 1](assets/csrfh1.png)
+Payload Javascript
+![IMG CSRF 2](assets/csrfh2.png)
+To solve the DVWA CSRF High-level challenge, the exploit chains a Cross-Site Scripting (XSS) vulnerability with an external JavaScript file (exploit1.js) to execute code within the victim's authenticated browser context, effectively bypassing the dynamic anti-CSRF token protection. The script first sends an asynchronous XMLHttpRequest (GET /dvwa/vulnerabilities/csrf/) to fetch the CSRF page HTML; once the response loads, the handleResponse callback uses the regular expression /user_token\' value\=\'(.*?)\' \/\>/ to parse and extract the victim's valid, session-bound user_token. It then immediately issues a second asynchronous XMLHttpRequest to the password change endpoint (index.php?password_new=hacker&password_conf=hacker&Change=Change&user_token=<token>), appending the freshly extracted token to the URL; because the request originates from the victim's own origin and includes the matching session token, the server accepts it as legitimate and changes the victim's password to hacker
+![IMG CSRF 3](assets/csrfh3.pngpng)
