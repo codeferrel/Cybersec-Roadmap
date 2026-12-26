@@ -54,7 +54,7 @@ The Referer header is client-controlled and can be freely modified using a proxy
 
 ## 3 Operator (high)
 ![IMG CSRF 1](assets/csrfh1.png)
-Payload Javascript
-![IMG CSRF 2](assets/csrfh2.png)
 To solve the DVWA CSRF High-level challenge, the exploit chains a Cross-Site Scripting (XSS) vulnerability with an external JavaScript file (exploit1.js) to execute code within the victim's authenticated browser context, effectively bypassing the dynamic anti-CSRF token protection. The script first sends an asynchronous XMLHttpRequest (GET /dvwa/vulnerabilities/csrf/) to fetch the CSRF page HTML; once the response loads, the handleResponse callback uses the regular expression /user_token\' value\=\'(.*?)\' \/\>/ to parse and extract the victim's valid, session-bound user_token. It then immediately issues a second asynchronous XMLHttpRequest to the password change endpoint (index.php?password_new=hacker&password_conf=hacker&Change=Change&user_token=<token>), appending the freshly extracted token to the URL; because the request originates from the victim's own origin and includes the matching session token, the server accepts it as legitimate and changes the victim's password to hacker
+![IMG CSRF 2](assets/csrfh2.png)
+"Successful CSRF High-level bypass via DOM XSS executing exploit1.js, confirmed by 'Password Changed' response
 ![IMG CSRF 3](assets/csrfh3.pngpng)
