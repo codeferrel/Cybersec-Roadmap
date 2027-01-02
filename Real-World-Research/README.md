@@ -9,9 +9,10 @@ A curated collection of external technical references, including tutorials and a
 
 - [Top 10 Burp Suite Extensions for Bug Bounty](https://medium.com/@sweshinfosec/top-burp-suite-extensions-for-bug-bounty-f838b1de6f22)
 
-- [#8 Subdomain Enumeration —How to find Subdomains of any Domain](https://medium.com/@uttamgupta_/subdomain-enumeration-how-to-find-subdomains-of-any-domain-37c989e43ffa)
+- [8 Subdomain Enumeration —How to find Subdomains of any Domain](https://medium.com/@uttamgupta_/subdomain-enumeration-how-to-find-subdomains-of-any-domain-37c989e43ffa)
 - [A Practical Workflow for Fuzzing and Scanning in Bug Bounty](https://medium.com/bugbountywriteup/a-practical-workflow-for-fuzzing-and-scanning-in-bug-bounty-64fa00ded29b)
 
 - [6 Nmap Commands That Reveal Everything a Server Is Trying to Hide](https://medium.com/meetcyber/6-nmap-commands-that-reveal-everything-a-server-is-trying-to-hide-576c726096c7)
 
-- [A Bug Hunter’s Guide: Forgotten URLs, Hidden Vulnerabilities](https://medium.com/meetcyber/a-bug-hunters-guide-forgotten-urls-hidden-vulnerabilities-20e54a57f04f)
+- [A Bug Hunter’s Guide: Forgotten URLs, Hidden Vulnerabilities](https://medium.com/meetcyber/a-bug-hunters-guide-forgotten-urls-hidden-vulnerabilities-20e54a57f04f) 
+
